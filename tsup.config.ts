@@ -1,17 +1,27 @@
 import { defineConfig } from "tsup";
 
-export default defineConfig({
+const shared = {
   target: "es6",
   splitting: false,
   sourcemap: false,
   minify: true,
-  clean: true,
   dts: true,
-  esbuildOptions: (options) => {
-    options.footer = {
-      //Got this workaround for default export from this issue: https://github.com/egoist/tsup/issues/572
-      js: "module.exports = module.exports.default;",
-    };
+};
+
+export default defineConfig([
+  {
+    ...shared,
+    entry: ["src/index.ts"],
+    esbuildOptions: (options) => {
+      options.footer = {
+        //Got this workaround for default export from this issue: https://github.com/egoist/tsup/issues/572
+        js: "module.exports = module.exports.default;",
+      };
+    },
   },
-  entry: ["src/index.ts"],
-});
+  {
+    ...shared,
+    entry: ["src/formatter.ts"],
+    format: ["cjs", "esm"],
+  },
+]);

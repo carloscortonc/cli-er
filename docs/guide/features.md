@@ -170,6 +170,38 @@ When active, the library will generate debug logs warning about problems, deprec
 If any `WARN` log is generated, the `exitCode` will be set to `1`, so a simple validation-workflow can be built with this.
 To see how to enable it check [`CliOptions.debug`](/reference/cli-options#debug).
 
+## Output formatters
+
+Import the formatters you need from `cli-er/formatter`. Each function returns a string, so you can
+choose where to print or save it. The main CLI entry point does not load the formatters.
+
+```ts
+import { json, table, tree } from "cli-er/formatter";
+
+const packages = [
+  { name: "web", version: "1.0.0" },
+  { name: "api", version: "2.0.1" },
+];
+
+console.log(json(packages));
+console.log(table(packages));
+// ┌──────┬─────────┐
+// │ name │ version │
+// ├──────┼─────────┤
+// │ web  │ 1.0.0   │
+// │ api  │ 2.0.1   │
+// └──────┴─────────┘
+
+console.log(tree([{ label: "packages", children: [{ label: "web" }, { label: "api" }] }]));
+// packages
+// ├── web
+// └── api
+```
+
+- `json(value)` uses two spaces for indentation and returns an empty string if `JSON.stringify` returns `undefined`.
+- `table(rows)` collects column names in first-seen order. Missing and null values leave a blank cell. Use plain text for alignment. Widths are measured in JavaScript string units.
+- `tree(roots)` accepts a list of nodes with a string `label` and optional `children`.
+
 ## Typescript support
 You can check [this example](/examples/ts-cli) on how to write a full typescript cli application. Some features are:
 - [Typed command options](/reference/api#typing-commands-options): utility to infer the type of the final options for a command.

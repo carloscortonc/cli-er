@@ -15,6 +15,23 @@
   ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./formatter": {
+      "import": "./dist/formatter.mjs",
+      "require": "./dist/formatter.js"
+    },
+    "./dist": "./dist/index.js",
+    "./dist/index": "./dist/index.js",
+    "./*": "./*"
+  },
+  "typesVersions": {
+    "*": {
+      "formatter": [
+        "dist/formatter.d.ts"
+      ]
+    }
+  },
   "files": [
     "/dist"
   ],
